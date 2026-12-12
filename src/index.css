@@ -1,0 +1,145 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Outfit", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    background-color: #050505;
+    color: #f4f4f5;
+    scroll-behavior: smooth;
+  }
+
+  h1, h2, h3, .font-display {
+    font-family: var(--font-display);
+  }
+}
+
+/* High-contrast TV D-pad focus indicator */
+[data-tv-focusable="true"]:focus {
+  outline: none;
+}
+
+[data-tv-focusable="true"]:focus-visible,
+[data-tv-focusable="true"].tv-focused {
+  outline: 3px solid #fbbf24;
+  outline-offset: 4px;
+  box-shadow: 0 0 0 8px rgba(251, 191, 36, 0.18), 0 18px 40px -12px rgba(0, 0, 0, 0.85);
+}
+
+/* Subtle custom range slider for TV & desktop */
+input[type="range"].tv-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  background: transparent;
+  cursor: pointer;
+}
+
+input[type="range"].tv-slider::-webkit-slider-runnable-track {
+  height: 6px;
+  border-radius: 9999px;
+  background: rgba(255, 255, 255, 0.18);
+}
+
+input[type="range"].tv-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 18px;
+  height: 18px;
+  margin-top: -6px;
+  border-radius: 9999px;
+  background: #fbbf24;
+  border: 2px solid #050505;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.6);
+  transition: transform 150ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+input[type="range"].tv-slider:focus::-webkit-slider-thumb,
+input[type="range"].tv-slider:hover::-webkit-slider-thumb {
+  transform: scale(1.22);
+}
+
+/* Ken Burns cinematic motion variations (GPU compositor only) */
+@keyframes kenBurnsA {
+  0% {
+    transform: scale(1.0) translate3d(0%, 0%, 0);
+  }
+  100% {
+    transform: scale(1.12) translate3d(-1.8%, -1.2%, 0);
+  }
+}
+
+@keyframes kenBurnsB {
+  0% {
+    transform: scale(1.1) translate3d(1.6%, -1.0%, 0);
+  }
+  100% {
+    transform: scale(1.0) translate3d(-0.8%, 1.0%, 0);
+  }
+}
+
+@keyframes kenBurnsC {
+  0% {
+    transform: scale(1.02) translate3d(-1.5%, 1.2%, 0);
+  }
+  100% {
+    transform: scale(1.13) translate3d(1.2%, -0.8%, 0);
+  }
+}
+
+@keyframes kenBurnsD {
+  0% {
+    transform: scale(1.12) translate3d(-1.2%, -1.2%, 0);
+  }
+  100% {
+    transform: scale(1.02) translate3d(1.4%, 0.8%, 0);
+  }
+}
+
+.ken-burns-0 {
+  animation: kenBurnsA var(--slide-duration, 10s) linear forwards;
+}
+
+.ken-burns-1 {
+  animation: kenBurnsB var(--slide-duration, 10s) linear forwards;
+}
+
+.ken-burns-2 {
+  animation: kenBurnsC var(--slide-duration, 10s) linear forwards;
+}
+
+.ken-burns-3 {
+  animation: kenBurnsD var(--slide-duration, 10s) linear forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ken-burns-0,
+  .ken-burns-1,
+  .ken-burns-2,
+  .ken-burns-3 {
+    animation: none !important;
+  }
+}
+
+/* Custom sleek dark scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #050505;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #27272a;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #3f3f46;
+}

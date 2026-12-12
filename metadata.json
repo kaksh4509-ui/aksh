@@ -1,0 +1,6 @@
+{
+  "name": "KinoFrame",
+  "description": "TV-friendly OLED dark photo gallery and cinematic slideshow player with D-pad remote navigation and ambient background music.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
